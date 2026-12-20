@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="workspace" path="nexfileo_workspace/" />
+    <files-path name="received" path="nexfileo_workspace/Received/" />
+    <files-path name="exports" path="nexfileo_exports/" />
+    <cache-path name="shared_cache" path="shared/" />
+</paths>

@@ -1,0 +1,6 @@
+{
+  "name": "NexFileO",
+  "description": "Next-generation native Android file manager by SAYEM_6T9 with 3D blue glassmorphism themes, offline Nearby sharing, AES-256-GCM Safe Folder vault, Media3 players, and built-in PDF, HTML, Image, and Code viewers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

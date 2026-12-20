@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="safe_vault/" />
+        <exclude domain="sharedpref" path="nexfileo_security.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="safe_vault/" />
+        <exclude domain="sharedpref" path="nexfileo_security.xml" />
+    </device-transfer>
+</data-extraction-rules>
