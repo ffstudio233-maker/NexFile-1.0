@@ -20,7 +20,7 @@ Application ID: `com.aistudio.nexfileo.syxmtq`
 - **Safe Metadata Migration**: Export/import compatible JSON backups (starred items, settings, playlists, transfer history). Encrypted vault blobs remain bound to the device Keystore.
 
 ## Build & Release Instructions
-1. Open the project in Android Studio (Arctic Fox+ / Ladybug+ with JDK 17).
+1. Open the project in Android Studio (latest stable with JDK 21).
 2. Debug APK build: `./gradlew :app:assembleDebug`
 3. Unit tests: `./gradlew :app:testDebugUnitTest`
 4. Release APK/AAB: configure signing credentials securely via environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) and run `./gradlew :app:bundleRelease` (never commit keystores or passwords).
