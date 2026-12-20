@@ -20,8 +20,25 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: |
+          set +e
+          set +o pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "Using Android SDK at: $SDK_ROOT"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null
+            echo "Accepted Android SDK licenses."
+          else
+            echo "sdkmanager not found at $SDKMANAGER; relying on preinstalled SDK licenses."
+          fi
+          mkdir -p "$SDK_ROOT/licenses"
+          grep -q "24333f8a63b6825ea9c5514f83c2829b004d1fee" "$SDK_ROOT/licenses/android-sdk-license" 2>/dev/null || printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" >> "$SDK_ROOT/licenses/android-sdk-license"
+          grep -q "d56f5187479451eabf01fb78af6dfcb131a6481e" "$SDK_ROOT/licenses/android-sdk-license" 2>/dev/null || printf "\nd56f5187479451eabf01fb78af6dfcb131a6481e" >> "$SDK_ROOT/licenses/android-sdk-license"
+          grep -q "84831b9409646a918e30573bab4c9c91346d8abd" "$SDK_ROOT/licenses/android-sdk-preview-license" 2>/dev/null || printf "\n84831b9409646a918e30573bab4c9c91346d8abd" >> "$SDK_ROOT/licenses/android-sdk-preview-license"
+          exit 0
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -34,6 +51,7 @@ jobs:
           if [ ! -f debug.keystore ]; then
             if [ -f debug.keystore.base64 ]; then
               base64 -d debug.keystore.base64 > debug.keystore
+              echo "Decoded debug.keystore from debug.keystore.base64"
             else
               keytool -genkeypair -v \
                 -keystore debug.keystore \
@@ -44,6 +62,7 @@ jobs:
                 -keysize 2048 \
                 -validity 10000 \
                 -dname "CN=Android Debug,O=Android,C=US"
+              echo "Generated temporary debug.keystore"
             fi
           fi
 
